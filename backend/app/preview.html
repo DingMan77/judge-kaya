@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Judge Kaya - Fair &amp; Playful Everyday Mediator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background-color: #f5efe2;
+        color: #17140d;
+        font-family: "DM Sans", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+      .font-display { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+      .memphis-card {
+        background: #ffffff;
+        border: 1.5px solid #17140d;
+        box-shadow: 4px 4px 0 #17140d;
+      }
+      .memphis-card-sm {
+        background: #ffffff;
+        border: 1.5px solid #17140d;
+        box-shadow: 3px 3px 0 #17140d;
+      }
+      .memphis-btn {
+        border: 1.5px solid #17140d;
+        box-shadow: 4px 4px 0 #17140d;
+        transition: transform 140ms ease, box-shadow 140ms ease;
+      }
+      .memphis-btn:hover:not(:disabled) {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 #17140d;
+      }
+      .memphis-btn-sm {
+        border: 1.5px solid #17140d;
+        box-shadow: 3px 3px 0 #17140d;
+        transition: transform 140ms ease, box-shadow 140ms ease;
+      }
+      .memphis-btn-sm:hover:not(:disabled) {
+        transform: translate(1.5px, 1.5px);
+        box-shadow: 1.5px 1.5px 0 #17140d;
+      }
+      .marker-word { position: relative; display: inline-block; z-index: 1; }
+      .marker-word::after {
+        content: "";
+        position: absolute;
+        left: -6px; right: -6px; bottom: 4px; height: 26px;
+        z-index: -1; transform: rotate(-1.5deg); border-radius: 4px;
+      }
+      .marker-mustard::after { background-color: #ffc531; }
+      .marker-teal::after { background-color: #12b3a4; }
+
+      @keyframes memphisDrift { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-14px) rotate(9deg); } }
+      @keyframes memphisSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes memphisBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+      @keyframes memphisSway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+      @keyframes gavelTap { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(-28deg); } 65% { transform: rotate(10deg); } }
+      .anim-drift { animation: memphisDrift 6.5s ease-in-out infinite; }
+      .anim-spin { animation: memphisSpin 26s linear infinite; }
+      .anim-bob { animation: memphisBob 5.2s ease-in-out infinite; }
+      .anim-sway { transform-origin: top center; animation: memphisSway 5.8s ease-in-out infinite; }
+      .animate-gavel { transform-origin: 82% 72%; animation: gavelTap 0.85s ease-in-out infinite; }
+      .scale-beam { transform-origin: 160px 24px; transition: transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .scale-pan-l { transform-origin: 58px 24px; transition: transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .scale-pan-r { transform-origin: 262px 24px; transition: transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .speaking-a { box-shadow: 0 0 0 3px #ff5b57, 4px 4px 0 #17140d !important; }
+      .speaking-b { box-shadow: 0 0 0 3px #12b3a4, 4px 4px 0 #17140d !important; }
+      @keyframes avatarTalk {
+        0%, 100% { transform: scale(1.28) translateY(0px) rotate(-1.5deg); }
+        25% { transform: scale(1.34) translateY(-3px) rotate(1.5deg); }
+        50% { transform: scale(1.26) translateY(1px) rotate(-1deg); }
+        75% { transform: scale(1.33) translateY(-2px) rotate(2deg); }
+      }
+      .avatar-img {
+        transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 250ms ease;
+      }
+      .avatar-talking-a {
+        animation: avatarTalk 0.65s ease-in-out infinite;
+        box-shadow: 0 0 0 4px rgba(255, 91, 87, 0.45);
+        z-index: 10;
+      }
+      .avatar-talking-b {
+        animation: avatarTalk 0.65s ease-in-out infinite;
+        box-shadow: 0 0 0 4px rgba(18, 179, 164, 0.45);
+        z-index: 10;
+      }
+      @keyframes courtStamp {
+        0% { transform: scale(1.9) rotate(-6deg); opacity: 0; }
+        55% { transform: scale(0.95) rotate(-1.5deg); opacity: 1; }
+        100% { transform: scale(1) rotate(-1.5deg); opacity: 1; }
+      }
+      @keyframes slideInLeft {
+        0% { transform: translateX(-60px); opacity: 0; }
+        100% { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideInRight {
+        0% { transform: translateX(60px); opacity: 0; }
+        100% { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes courtFadeOut {
+        0% { opacity: 1; }
+        100% { opacity: 0; pointer-events: none; }
+      }
+      .anim-stamp { animation: courtStamp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+      .anim-slide-l { animation: slideInLeft 0.5s ease-out forwards; }
+      .anim-slide-r { animation: slideInRight 0.5s ease-out forwards; }
+      .anim-fade-out { animation: courtFadeOut 0.35s ease-in forwards; }
+      /* Judge Kaya Expressive Courtroom Animations */
+      @keyframes kayaBlink {
+        0%, 92%, 100% { transform: scaleY(1); }
+        96% { transform: scaleY(0.12); }
+      }
+      @keyframes kayaNod {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(2.5px) rotate(2deg); }
+      }
+      @keyframes kayaEyeScan {
+        0%, 100% { transform: translateX(-2px); }
+        50% { transform: translateX(2.5px); }
+      }
+      @keyframes kayaPop {
+        0%, 100% { transform: scale(1); }
+        40% { transform: scale(1.09) translateY(-3px); }
+      }
+      @keyframes kayaSpark {
+        0%, 100% { opacity: 0.2; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.18); }
+      }
+      .kaya-eyes-blink { transform-origin: 60px 65px; animation: kayaBlink 4.2s ease-in-out infinite; }
+      .kaya-nod { transform-origin: 60px 65px; animation: kayaNod 1.4s ease-in-out infinite; }
+      .kaya-scan { animation: kayaEyeScan 1.6s ease-in-out infinite; }
+      .kaya-pop { transform-origin: 60px 65px; animation: kayaPop 0.7s ease-in-out infinite; }
+      .kaya-spark { transform-origin: 103px 54px; animation: kayaSpark 0.85s ease-in-out infinite; }
+      /* Mechanical Rolling Odometer Counter */
+      .roll-counter {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        overflow: hidden;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+      }
+      .roll-digit-col {
+        position: relative;
+        width: 0.68em;
+        height: 1.15em;
+        overflow: hidden;
+        display: inline-block;
+      }
+      .roll-digit-strip {
+        display: flex;
+        flex-direction: column;
+        transition: transform 650ms cubic-bezier(0.22, 1.28, 0.36, 1);
+      }
+      .roll-digit-strip span {
+        height: 1.15em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .roll-fade-top, .roll-fade-bot {
+        pointer-events: none;
+        position: absolute;
+        left: 0; right: 0; height: 22%; z-index: 5;
+      }
+      .roll-fade-top { top: 0; background: linear-gradient(to bottom, #ffffff, transparent); }
+      .roll-fade-bot { bottom: 0; background: linear-gradient(to top, #ffffff, transparent); }
+    </style>
+  </head>
+  <body class="min-h-screen overflow-x-hidden antialiased">
+    <!-- COURT IS IN SESSION OPENING ANIMATION OVERLAY -->
+    <div id="courtIntroOverlay" class="hidden fixed inset-0 z-[100] bg-[#17140d] text-[#f5efe2] flex flex-col items-center justify-center p-6 text-center select-none">
+      <div class="flex items-center justify-center gap-6 sm:gap-10 mb-6">
+        <img src="/demo-assets/avatar_maya.png" alt="Maya" class="anim-slide-l w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border-[2px] border-[#ff5b57] object-cover bg-[#f5efe2]" />
+        <div id="introMascotSlot" class="w-28 h-28 sm:w-32 sm:h-32"></div>
+        <img src="/demo-assets/avatar_leo.png" alt="Leo" class="anim-slide-r w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border-[2px] border-[#12b3a4] object-cover bg-[#f5efe2]" />
+      </div>
+      <div class="anim-stamp inline-block px-6 py-3 rounded-2xl bg-[#ffc531] text-[#17140d] border-[2px] border-[#f5efe2] shadow-[6px_6px_0_#ff5b57]">
+        <p class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight uppercase">
+          Order in the Court!
+        </p>
+      </div>
+      <p class="mt-4 text-sm sm:text-base font-bold text-[#f5efe2]/80">
+        Judge Kaya is taking the bench — names hidden, dual-order fairness armed.
+      </p>
+    </div>
+
+    <!-- VIEW 1: LANDING PAGE (hidden when Courtroom session begins) -->
+    <div id="landingView">
+    <!-- HERO + ANIMATED MEMPHIS CONFETTI -->
+    <div class="relative overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14 absolute top-24 left-[2%] anim-drift">
+          <polygon points="32,6 58,54 6,54" fill="#ff5b57" stroke="#17140d" stroke-width="4.5" stroke-linejoin="round" />
+        </svg>
+        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14 absolute top-16 left-[42%] anim-bob">
+          <path d="M12 52 A40 40 0 0 1 52 12 L52 52 Z" fill="#12b3a4" stroke="#17140d" stroke-width="4.5" stroke-linejoin="round" />
+        </svg>
+        <svg viewBox="0 0 72 72" class="w-14 h-14 sm:w-16 sm:h-16 absolute top-24 right-[2%] anim-spin">
+          <circle cx="36" cy="36" r="24" fill="#ffc531" stroke="#17140d" stroke-width="4.5" stroke-dasharray="8 6" />
+          <circle cx="36" cy="36" r="8" fill="#f5efe2" stroke="#17140d" stroke-width="4" />
+        </svg>
+        <svg viewBox="0 0 64 64" class="w-11 h-11 absolute top-[44%] left-[2%] anim-spin">
+          <path d="M24 8 H40 V24 H56 V40 H40 V56 H24 V40 H8 V24 H24 Z" fill="#6b5be6" stroke="#17140d" stroke-width="4.5" stroke-linejoin="round" />
+        </svg>
+        <svg viewBox="0 0 100 32" class="w-20 h-8 absolute top-[54%] left-[47%] anim-sway">
+          <path d="M6 18 C18 4, 30 30, 44 16 C58 2, 70 28, 94 14" fill="none" stroke="#17140d" stroke-width="5.5" stroke-linecap="round" />
+        </svg>
+        <svg viewBox="0 0 72 44" class="w-14 h-9 absolute bottom-10 left-[12%] anim-drift">
+          <path d="M8 38 A28 28 0 0 1 64 38 Z" fill="#ffc531" stroke="#17140d" stroke-width="4.5" stroke-linejoin="round" />
+        </svg>
+        <svg viewBox="0 0 36 36" class="w-7 h-7 absolute top-[34%] right-[3%] anim-bob">
+          <circle cx="18" cy="18" r="12" fill="#12b3a4" stroke="#17140d" stroke-width="4" />
+        </svg>
+        <svg viewBox="0 0 96 36" class="w-20 h-8 absolute bottom-12 right-[32%] anim-bob">
+          <polyline points="6,28 24,8 42,28 60,8 78,28 90,14" fill="none" stroke="#17140d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="6,28 24,8 42,28 60,8 78,28 90,14" fill="none" stroke="#3aa0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <svg viewBox="0 0 72 72" class="w-14 h-14 sm:w-16 sm:h-16 absolute bottom-8 right-[4%] anim-spin">
+          <defs>
+            <pattern id="coralStripes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="8" fill="#ff5b57" />
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#17140d" stroke-width="3.5" />
+            </pattern>
+          </defs>
+          <circle cx="36" cy="36" r="26" fill="url(#coralStripes)" stroke="#17140d" stroke-width="4.5" />
+        </svg>
+      </div>
+
+      <!-- 1. TOP NAV -->
+      <nav class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 py-5 flex items-center justify-between gap-4">
+        <a href="#" class="inline-flex items-center gap-3">
+          <span class="w-[42px] h-[42px] rounded-xl bg-[#ffc531] border-[3px] border-[#17140d] shadow-[5px_5px_0_#17140d] flex items-center justify-center">
+            <svg viewBox="0 0 32 32" class="w-6 h-6">
+              <path d="M5 18 C9 8, 14 24, 19 14 C23 7, 26 18, 28 14" fill="none" stroke="#17140d" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="font-display font-extrabold text-[26px] tracking-tight text-[#17140d]">Judge Kaya</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8 text-[15px] font-medium text-[#17140d]">
+          <button id="navCourtBtn" type="button" class="hover:text-[#ff5b57] transition-colors cursor-pointer">Courtroom</button>
+          <a href="#features" class="hover:text-[#ff5b57] transition-colors">How it works</a>
+          <a href="#features" class="hover:text-[#ff5b57] transition-colors">Fairness</a>
+          <button id="navShowdownBtn" type="button" class="hover:text-[#ff5b57] transition-colors cursor-pointer">Avatar Demo</button>
+        </div>
+
+        <button id="navStartBtn" type="button" class="memphis-btn-sm px-5 py-2.5 rounded-[14px] bg-[#12b3a4] text-white text-sm font-bold cursor-pointer">
+          Start a case
+        </button>
+      </nav>
+
+      <!-- 2. ASYMMETRIC HERO -->
+      <section class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 pt-6 pb-16 sm:pt-10 sm:pb-24 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-10 items-center">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#6b5be6] text-white text-xs sm:text-sm font-bold uppercase tracking-wide border-[3px] border-[#17140d] shadow-[5px_5px_0_#17140d]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ffc531] border-2 border-[#17140d]"></span>
+            <span>NEW - Gemini 4 Swapped-Order Fairness</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-[48px] sm:text-[64px] lg:text-[74px] leading-[0.98] tracking-[-0.03em] text-[#17140d]">
+            Settle debates <span class="marker-word marker-mustard">actually</span> <span class="marker-word marker-teal">fairly.</span>
+          </h1>
+
+          <p class="text-base sm:text-[19px] leading-relaxed text-[#3e382d] max-w-xl">
+            Everyday arguments about the aircon, dinner plans, or who forgot to book escalate fast. Both partners speak by voice, drop chat screenshots, and Judge Kaya returns an objective split with a warm compromise.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button id="heroStartBtn" type="button" class="memphis-btn px-7 py-4 rounded-[14px] bg-[#ff5b57] text-white font-display font-extrabold text-base sm:text-lg inline-flex items-center gap-2 cursor-pointer">
+              <span>Start a case -&gt;</span>
+            </button>
+            <button id="heroShowdownBtn" type="button" class="memphis-btn px-7 py-4 rounded-[14px] bg-[#ffc531] text-[#17140d] font-display font-extrabold text-base sm:text-lg cursor-pointer">
+              🎬 Play Avatar Showdown
+            </button>
+          </div>
+
+          <div class="flex items-center gap-4 pt-2">
+            <div class="flex -space-x-3">
+              <img src="/demo-assets/avatar_maya.png" alt="Maya" class="w-10 h-10 rounded-full border-[3px] border-[#17140d] object-cover bg-[#ff5b57]" />
+              <img src="/demo-assets/avatar_leo.png" alt="Leo" class="w-10 h-10 rounded-full border-[3px] border-[#17140d] object-cover bg-[#12b3a4]" />
+              <span class="w-10 h-10 rounded-full border-[3px] border-[#17140d] bg-[#6b5be6] text-white font-display font-extrabold text-sm flex items-center justify-center">S</span>
+              <span class="w-10 h-10 rounded-full border-[3px] border-[#17140d] bg-[#ffc531] text-[#17140d] font-display font-extrabold text-sm flex items-center justify-center">K</span>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-[#3e382d] leading-snug">
+              <strong class="font-extrabold text-[#17140d]">Built for couples, roommates &amp; friends.</strong><br />
+              Zero login, zero stored chats, scored twice with order swapped.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tilted (-2deg) Product Mockup Card -->
+        <div class="flex justify-center lg:justify-end">
+          <div class="memphis-card w-full max-w-[520px] rounded-[22px] overflow-hidden -rotate-2">
+            <div class="bg-[#f5efe2] border-b-[3px] border-[#17140d] px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#ff5b57] border-2 border-[#17140d]"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#ffc531] border-2 border-[#17140d]"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#12b3a4] border-2 border-[#17140d]"></span>
+              </div>
+              <span class="text-xs font-extrabold text-[#17140d]">Case #042 - Aircon 22°C vs 26°C</span>
+              <span class="w-6"></span>
+            </div>
+            <div class="p-5 sm:p-6 bg-white space-y-5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display font-extrabold text-xl text-[#17140d]">Objective rubric split</h2>
+                <span class="px-3 py-1 rounded-full bg-[#12b3a4] text-white text-xs font-extrabold border-2 border-[#17140d]">46% - 54%</span>
+              </div>
+              <div class="rounded-2xl bg-[#f5efe2] border-[3px] border-[#17140d] p-4">
+                <div class="h-36 flex items-end justify-between gap-2.5">
+                  <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full rounded-t-lg border-2 border-[#17140d] bg-[#ffc531]" style="height:44%"></div><span class="text-[10px] font-extrabold">Evid</span></div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full rounded-t-lg border-2 border-[#17140d] bg-[#ff5b57]" style="height:62%"></div><span class="text-[10px] font-extrabold">Comm</span></div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full rounded-t-lg border-2 border-[#17140d] bg-[#6b5be6]" style="height:52%"></div><span class="text-[10px] font-extrabold">Imp</span></div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full rounded-t-lg border-2 border-[#17140d] bg-[#12b3a4]" style="height:82%"></div><span class="text-[10px] font-extrabold">Cons</span></div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full rounded-t-lg border-2 border-[#17140d] bg-[#3aa0ff]" style="height:70%"></div><span class="text-[10px] font-extrabold">Pass1</span></div>
+                  <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><div class="w-full rounded-t-lg border-2 border-[#17140d] bg-[#ff5b57]" style="height:96%"></div><span class="text-[10px] font-extrabold">Pass2</span></div>
+                </div>
+              </div>
+              <div class="space-y-2.5">
+                <div class="flex items-center gap-3 rounded-xl border-2 border-[#17140d] px-3.5 py-2.5 bg-white">
+                  <span class="w-5 h-5 rounded-md border-2 border-[#17140d] bg-[#12b3a4] text-white text-xs font-extrabold flex items-center justify-center">✓</span>
+                  <span class="text-xs sm:text-sm font-bold">Names hidden to Party A / Party B</span>
+                </div>
+                <div class="flex items-center gap-3 rounded-xl border-2 border-[#17140d] px-3.5 py-2.5 bg-white">
+                  <span class="w-5 h-5 rounded-md border-2 border-[#17140d] bg-[#12b3a4] text-white text-xs font-extrabold flex items-center justify-center">✓</span>
+                  <span class="text-xs sm:text-sm font-bold">Scored twice with speaking order swapped</span>
+                </div>
+                <div class="flex items-center gap-3 rounded-xl border-2 border-[#17140d] px-3.5 py-2.5 bg-white">
+                  <span class="w-5 h-5 rounded-md border-2 border-[#17140d] bg-[#f5efe2]"></span>
+                  <span class="text-xs sm:text-sm font-bold">Agree on 24.5°C + iced teh tarik date</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. FULL-BLEED BLACK STRIP -->
+    <section class="w-full bg-[#17140d] border-y-[3px] border-[#17140d] py-6">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-5">
+        <span class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#ffc531]">POWERED BY &amp; BUILT FOR</span>
+        <div class="flex flex-wrap items-center justify-center gap-7 sm:gap-11 font-display font-bold text-lg sm:text-xl text-[#f5efe2]/85">
+          <span>Gemini 4</span>
+          <span>Cloud Run</span>
+          <span>Dual-Pass Eval</span>
+          <span>Voice + Vision</span>
+          <span>Zero Storage</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURES SECTION -->
+    <section id="features" class="max-w-[1320px] mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-4">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6b5be6] text-white text-xs font-extrabold uppercase tracking-wider border-[3px] border-[#17140d] shadow-[4px_4px_0_#17140d]">
+          WHY JUDGE KAYA
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-[46px] leading-[1.06] tracking-tight text-[#17140d]">
+          Loud talkers win arguments.<br />Judge Kaya keeps it fair.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="memphis-card rounded-[22px] p-6 relative overflow-hidden space-y-4">
+          <div class="w-[62px] h-[62px] rounded-2xl bg-[#ff5b57] border-[3px] border-[#17140d] shadow-[5px_5px_0_#17140d] flex items-center justify-center text-white text-2xl">🎙️</div>
+          <h3 class="font-display font-bold text-xl">Two-Button Debate Clock</h3>
+          <p class="text-[15px] leading-relaxed text-[#3e382d] relative z-10">Dedicated tap-to-speak buttons on one screen stop interruptions from confusing the mic. Up to 90s per partner plus a text fallback.</p>
+          <div class="w-28 h-28 rounded-full bg-[#ff5b57] opacity-20 absolute -bottom-10 -right-10"></div>
+        </div>
+        <div class="memphis-card rounded-[22px] p-6 relative overflow-hidden space-y-4">
+          <div class="w-[62px] h-[62px] rounded-2xl bg-[#12b3a4] border-[3px] border-[#17140d] shadow-[5px_5px_0_#17140d] flex items-center justify-center text-white text-2xl">⚖️</div>
+          <h3 class="font-display font-bold text-xl">Objective 4-Axis Rubric</h3>
+          <p class="text-[15px] leading-relaxed text-[#3e382d] relative z-10">Claims are stripped of sarcasm and eloquence first, then scored on evidence, prior commitment, practical impact, and constructiveness.</p>
+          <div class="w-28 h-28 rounded-full bg-[#12b3a4] opacity-20 absolute -bottom-10 -right-10"></div>
+        </div>
+        <div class="memphis-card rounded-[22px] p-6 relative overflow-hidden space-y-4">
+          <div class="w-[62px] h-[62px] rounded-2xl bg-[#6b5be6] border-[3px] border-[#17140d] shadow-[5px_5px_0_#17140d] flex items-center justify-center text-white text-2xl">🛡️</div>
+          <h3 class="font-display font-bold text-xl">Swapped-Order Proof</h3>
+          <p class="text-[15px] leading-relaxed text-[#3e382d] relative z-10">Real names stay hidden while Gemini 4 scores the case twice with speaking order flipped. Open the Fairness Audit to inspect both passes.</p>
+          <div class="w-28 h-28 rounded-full bg-[#6b5be6] opacity-20 absolute -bottom-10 -right-10"></div>
+        </div>
+      </div>
+    </section>
+    </div><!-- END #landingView -->
+
+    <!-- VIEW 2: FULL-VIEWPORT (100dvh) ADAPTIVE COURTROOM — ONLY COURTROOM INFO -->
+    <main id="courtroom" class="hidden w-full h-dvh lg:overflow-hidden overflow-y-auto flex flex-col bg-[#f5efe2]">
+      <!-- Top Courtroom Bar (shrink-0) -->
+      <header class="shrink-0 w-full px-4 sm:px-6 h-14 border-b-[1.5px] border-[#17140d] bg-[#f5efe2] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="backToHomeBtn" type="button" class="memphis-btn-sm text-xs font-extrabold px-2.5 py-1 rounded-[10px] bg-white text-[#17140d] cursor-pointer shrink-0">
+            ← Home
+          </button>
+          <span class="hidden sm:inline-flex items-center text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#ffc531] text-[#17140d] border-[1.5px] border-[#17140d] shrink-0">
+            Court in Session
+          </span>
+          <h2 class="font-display font-extrabold text-lg sm:text-xl text-[#17140d] tracking-tight truncate">
+            Judge Kaya
+          </h2>
+          <span id="offlineBadge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#17140d] text-[#ffc531] shrink-0">
+            Offline
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <details id="demoBar" class="relative group">
+            <summary class="memphis-btn-sm list-none cursor-pointer text-xs font-extrabold px-2.5 py-1 rounded-[10px] bg-white text-[#17140d] select-none">
+              Samples ▾
+            </summary>
+            <div class="absolute right-0 mt-2 w-72 z-40 memphis-card-sm rounded-2xl p-3 space-y-2">
+              <div id="demoCardsGrid" class="space-y-1.5"></div>
+              <button id="btnDivergenceDemo" type="button" class="memphis-btn-sm w-full text-[11px] font-extrabold px-3 py-1.5 rounded-xl bg-[#6b5be6] text-white cursor-pointer">
+                ⚖️ Preview &gt;15% Divergence Safeguard
+              </button>
+            </div>
+          </details>
+          <button id="btnLaunchShowdown" type="button" class="memphis-btn-sm text-xs font-extrabold px-2.5 py-1 rounded-[10px] bg-[#ffc531] text-[#17140d] cursor-pointer">
+            🎬 Showdown
+          </button>
+          <button id="clearCaseBtn" type="button" class="hidden memphis-btn-sm text-xs font-extrabold px-2.5 py-1 rounded-[10px] bg-white hover:bg-[#ff5b57] hover:text-white text-[#17140d] cursor-pointer">
+            Clear
+          </button>
+          <button id="sfxToggleBtn" type="button" class="memphis-btn-sm text-xs font-extrabold px-2 py-1 rounded-[10px] bg-white text-[#17140d] cursor-pointer">
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <!-- Step-by-Step Avatar Showdown Director Bar (shrink-0) -->
+      <div id="showdownStage" class="hidden shrink-0 mx-4 sm:mx-6 mt-3 rounded-[14px] bg-[#17140d] text-[#f5efe2] border-[1.5px] border-[#17140d] shadow-[3px_3px_0_#ffc531] px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-[#ffc531] text-[#17140d] text-[10px] font-extrabold uppercase">Video Demo</span>
+          <span class="font-display font-extrabold text-xs sm:text-sm text-white">Maya vs. Leo - Ramen Booking Showdown</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="sdStep1" type="button" class="px-2.5 py-1 rounded-lg bg-[#ff5b57] text-white text-xs font-extrabold cursor-pointer">1. Maya</button>
+          <button id="sdStep2" type="button" class="px-2.5 py-1 rounded-lg bg-[#12b3a4] text-white text-xs font-extrabold cursor-pointer">2. Leo</button>
+          <button id="sdStep3" type="button" class="px-2.5 py-1 rounded-lg bg-[#ffc531] text-[#17140d] text-xs font-extrabold cursor-pointer">3. Drop Receipt</button>
+          <button id="sdStep4" type="button" class="px-2.5 py-1 rounded-lg bg-[#6b5be6] text-white text-xs font-extrabold cursor-pointer">4. Verdict</button>
+          <button id="sdNextBtn" type="button" class="ml-1 px-3 py-1 rounded-lg bg-white text-[#17140d] text-xs font-extrabold cursor-pointer">
+            ▶ Step 1: Maya Speaks
+          </button>
+          <button id="closeShowdownBtn" type="button" aria-label="Exit demo mode" class="px-2 py-1 rounded-lg bg-white/15 text-xs font-bold text-white cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Deliberation Screen (fills remaining viewport) -->
+      <section id="deliberationSection" class="hidden flex-1 min-h-0 flex items-center justify-center p-4 sm:p-6">
+        <div class="memphis-card w-full max-w-xl rounded-[22px] p-8 text-center space-y-4">
+          <div id="delibMascotSlot" class="flex justify-center"></div>
+          <div class="space-y-1">
+            <h3 class="font-display text-2xl font-extrabold text-[#17140d]">Judge Kaya is Deliberating...</h3>
+            <p class="text-sm font-bold text-[#6b5be6]">Hiding names &amp; running swapped-order scoring</p>
+          </div>
+          <div class="max-w-md mx-auto space-y-2 text-left pt-1">
+            <div id="delibStep1" class="text-xs font-extrabold px-4 py-2 rounded-xl border-[1.5px] border-[#17140d] bg-[#ffc531]">1. Hiding real names &amp; extracting neutral facts</div>
+            <div id="delibStep2" class="text-xs font-extrabold px-4 py-2 rounded-xl border-[1.5px] border-[#17140d] bg-[#f5efe2] opacity-55">2. Cross-checking evidence &amp; running Pass 1 / Pass 2</div>
+            <div id="delibStep3" class="text-xs font-extrabold px-4 py-2 rounded-xl border-[1.5px] border-[#17140d] bg-[#f5efe2] opacity-55">3. Writing fair compromise &amp; grow-together tip</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Debate Section: Adaptive 3-Column Full-Viewport Arena (flex-1 min-h-0) -->
+      <section id="debateSection" class="flex-1 min-h-0 w-full max-w-[1600px] mx-auto p-3.5 sm:p-5 grid grid-cols-1 lg:grid-cols-[1fr_1.28fr_1fr] gap-4">
+        <!-- LEFT COLUMN: PARTNER A (MAYA) -->
+        <div id="cardA" class="memphis-card rounded-[20px] p-4 flex flex-col gap-2.5 min-h-0 h-full overflow-hidden transition-all">
+          <div class="h-1.5 -mx-4 -mt-4 bg-[#ff5b57] border-b-[1.5px] border-[#17140d] shrink-0"></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <img id="avatarImgA" src="/demo-assets/avatar_maya.png" alt="Maya" class="avatar-img w-11 h-11 rounded-xl border-[1.5px] border-[#17140d] object-cover shrink-0 bg-[#f5efe2]" />
+            <input id="nameA" value="Maya" aria-label="Partner A name" class="w-full bg-[#f5efe2] border-[1.5px] border-[#17140d] rounded-lg px-2.5 py-1 text-sm font-bold" />
+            <span id="remA" class="shrink-0 text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#ffc531] border-[1.5px] border-[#17140d]">90s</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-[#f5efe2] border-[1.5px] border-[#17140d] overflow-hidden shrink-0">
+            <div id="progA" class="h-full bg-[#ff5b57]" style="width:100%"></div>
+          </div>
+          <button id="recA" type="button" class="memphis-btn-sm shrink-0 w-full py-2.5 px-3 rounded-[12px] font-display font-extrabold text-sm text-white bg-[#ff5b57] cursor-pointer">
+            🎙️ Tap to Speak
+          </button>
+          <div id="eqA" class="hidden shrink-0 h-6 rounded-lg bg-[#17140d] px-2.5 flex items-center justify-center gap-1">
+            <span class="eq-bar w-1 rounded-full bg-[#ff5b57] transition-all duration-75" style="height:25%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#ffc531] transition-all duration-75" style="height:40%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#ff5b57] transition-all duration-75" style="height:55%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#ffc531] transition-all duration-75" style="height:70%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#ff5b57] transition-all duration-75" style="height:55%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#ffc531] transition-all duration-75" style="height:40%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#ff5b57] transition-all duration-75" style="height:25%"></span>
+            <span class="ml-1.5 text-[10px] font-extrabold text-[#ffc531] uppercase">Mic Live</span>
+          </div>
+          <div class="flex justify-between text-[11px] font-bold text-[#4a4337] shrink-0">
+            <span id="countA">0 turns</span>
+            <button id="toggleTextA" type="button" class="underline hover:text-[#ff5b57] cursor-pointer">⌨️ Type instead</button>
+          </div>
+          <div id="textBoxA" class="hidden shrink-0 space-y-1.5">
+            <textarea id="inputA" rows="2" placeholder="Type Maya's side... (Cmd/Ctrl + Enter)" class="w-full rounded-lg bg-[#f5efe2] border-[1.5px] border-[#17140d] p-2 text-xs"></textarea>
+            <button id="addTextA" type="button" class="memphis-btn-sm px-3 py-1 rounded-lg text-[11px] font-extrabold text-white bg-[#ff5b57] cursor-pointer">Add Turn</button>
+          </div>
+          <div id="turnsListA" class="space-y-2 flex-1 min-h-0 overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <!-- CENTER COLUMN: JUDGE KAYA + LIVE SCALE + THINKING + EVIDENCE + GAVEL -->
+        <div class="flex flex-col gap-3 min-h-0 h-full">
+          <div class="memphis-card rounded-[20px] p-4 flex-1 min-h-0 flex flex-col justify-between items-center gap-2.5 overflow-hidden">
+            <div class="flex items-center gap-3 w-full shrink-0">
+              <div id="mascotSlot" class="w-16 h-16 shrink-0"></div>
+              <div class="flex-1 min-w-0 space-y-0.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span id="scaleStatusPill" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#6b5be6] text-white border-[1.5px] border-[#17140d]">
+                    Live Balance
+                  </span>
+                  <span id="moodLabelPill" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#f5efe2] border-[1.5px] border-[#17140d]">Ready</span>
+                  <span id="momentumDeltaPill" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#ffc531] border-[1.5px] border-[#17140d]"></span>
+                </div>
+                <p id="kayaReaction" class="text-xs sm:text-sm font-bold text-[#17140d] leading-snug">
+                  &ldquo;Tap your button to speak. Judge Kaya weighs the facts fairly!&rdquo;
+                </p>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 320 124" class="w-full max-w-[300px] h-auto overflow-visible shrink-0">
+              <rect x="112" y="108" width="96" height="10" rx="5" fill="#ffc531" stroke="#17140d" stroke-width="2" />
+              <rect x="134" y="100" width="52" height="10" rx="3" fill="#6b5be6" stroke="#17140d" stroke-width="2" />
+              <rect x="155" y="24" width="10" height="78" rx="4" fill="#17140d" />
+              <circle cx="160" cy="24" r="8" fill="#ffc531" stroke="#17140d" stroke-width="2" />
+              <g id="scaleBeam" class="scale-beam">
+                <rect x="44" y="20" width="232" height="8" rx="4" fill="#17140d" />
+                <g id="scalePanL" class="scale-pan-l">
+                  <line x1="58" y1="26" x2="36" y2="72" stroke="#17140d" stroke-width="2" />
+                  <line x1="58" y1="26" x2="80" y2="72" stroke="#17140d" stroke-width="2" />
+                  <path d="M26 72 Q58 91 90 72 Z" fill="#ff5b57" stroke="#17140d" stroke-width="2" />
+                  <rect x="35" y="88" width="46" height="20" rx="10" fill="#ffffff" stroke="#17140d" stroke-width="1.8" />
+                  <text id="panAText" x="58" y="102" text-anchor="middle" fill="#17140d" font-weight="800" font-size="11.5">50%</text>
+                </g>
+                <g id="scalePanR" class="scale-pan-r">
+                  <line x1="262" y1="26" x2="240" y2="72" stroke="#17140d" stroke-width="2" />
+                  <line x1="262" y1="26" x2="284" y2="72" stroke="#17140d" stroke-width="2" />
+                  <path d="M230 72 Q262 91 294 72 Z" fill="#12b3a4" stroke="#17140d" stroke-width="2" />
+                  <rect x="239" y="88" width="46" height="20" rx="10" fill="#ffffff" stroke="#17140d" stroke-width="1.8" />
+                  <text id="panBText" x="262" y="102" text-anchor="middle" fill="#17140d" font-weight="800" font-size="11.5">50%</text>
+                </g>
+              </g>
+            </svg>
+
+            <div class="w-full shrink-0">
+              <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+                <div class="inline-flex items-center gap-1.5">
+                  <span id="barNameA" class="text-[#17140d] font-extrabold">Maya</span>
+                  <span id="rollA" class="roll-counter font-display text-xl font-extrabold text-[#ff5b57]"></span>
+                  <span class="text-xs font-extrabold text-[#ff5b57]">%</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5">
+                  <span id="rollB" class="roll-counter font-display text-xl font-extrabold text-[#12b3a4]"></span>
+                  <span class="text-xs font-extrabold text-[#12b3a4]">%</span>
+                  <span id="barNameB" class="text-[#17140d] font-extrabold">Leo</span>
+                </div>
+              </div>
+              <div class="h-4 w-full rounded-full bg-[#f5efe2] border-[1.5px] border-[#17140d] overflow-hidden flex">
+                <div id="barA" class="h-full bg-[#ff5b57] border-r-[1.5px] border-[#17140d] transition-all duration-700" style="width:50%"></div>
+                <div id="barB" class="h-full bg-[#12b3a4] transition-all duration-700" style="width:50%"></div>
+              </div>
+            </div>
+
+            <!-- Live Thinking Log (fills available space & scrolls internally) -->
+            <div id="thinkingLogWrap" class="hidden w-full flex-1 min-h-0 flex flex-col rounded-xl bg-[#f5efe2] border-[1.5px] border-[#17140d] p-2.5 gap-1.5 text-left">
+              <div class="flex items-center justify-between shrink-0">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#6b5be6]">🧠 Why the Scale Moved</span>
+                <span id="thinkingCount" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-white border border-[#17140d]">0</span>
+              </div>
+              <div id="thinkingLogList" class="space-y-1 flex-1 min-h-0 overflow-y-auto pr-0.5 text-[11px]"></div>
+            </div>
+          </div>
+
+          <!-- Compact Evidence Strip (shrink-0, always anchored cleanly in view) -->
+          <div class="memphis-card-sm shrink-0 rounded-[18px] p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-xs font-extrabold">Evidence Exhibits (<span id="evCount">0</span>/3)</span>
+              <label id="addExhibitLabel" class="memphis-btn-sm inline-flex items-center gap-1 px-2.5 py-1 rounded-[10px] bg-[#ffc531] text-[#17140d] text-[11px] font-extrabold cursor-pointer">
+                📎 Add Screenshot
+                <input id="evInput" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+            <div id="evGrid" class="hidden grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <p id="micError" class="hidden shrink-0 text-[11px] font-bold text-[#17140d] bg-[#ffc531] border-[1.5px] border-[#17140d] shadow-[3px_3px_0_#17140d] rounded-xl px-3 py-2"></p>
+
+          <!-- Optional Clarifying Question Card -->
+          <div id="clarifyCard" class="hidden shrink-0 memphis-card-sm rounded-[16px] !bg-[#f5efe2] p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-0.5">
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#6b5be6] text-white">❓ Clarifying Question</span>
+                <p id="clarifyQuestionText" class="font-display text-sm font-extrabold text-[#17140d]"></p>
+                <p id="clarifyWhyText" class="text-[11px] font-medium text-[#4a4337]"></p>
+              </div>
+              <button id="closeClarifyBtn" type="button" class="w-6 h-6 rounded-full bg-white border-[1.5px] border-[#17140d] text-[10px] font-extrabold cursor-pointer">✕</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="clarifyReplyA" type="button" class="memphis-btn-sm text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-[#ff5b57] text-white cursor-pointer">Reply as Maya</button>
+              <button id="clarifyReplyB" type="button" class="memphis-btn-sm text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-[#12b3a4] text-white cursor-pointer">Reply as Leo</button>
+            </div>
+          </div>
+
+          <!-- Action Row (shrink-0, anchored at bottom) -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btnClarify" type="button" disabled class="memphis-btn-sm px-3 py-3 rounded-[14px] bg-[#6b5be6] disabled:bg-[#e7decb] disabled:text-[#5c5446] text-white text-xs font-extrabold cursor-pointer disabled:cursor-not-allowed shrink-0" title="Ask Kaya 1 clarifying question">
+              ❓ Ask 1 Q
+            </button>
+            <button id="btnVerdict" type="button" disabled class="memphis-btn flex-1 py-3 px-4 rounded-[14px] bg-[#ff5b57] disabled:bg-[#e7decb] disabled:text-[#5c5446] text-white font-display font-extrabold text-sm sm:text-base cursor-pointer disabled:cursor-not-allowed">
+              🔨 Both partners need 1 turn
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: PARTNER B (LEO) -->
+        <div id="cardB" class="memphis-card rounded-[20px] p-4 flex flex-col gap-2.5 min-h-0 h-full overflow-hidden transition-all">
+          <div class="h-1.5 -mx-4 -mt-4 bg-[#12b3a4] border-b-[1.5px] border-[#17140d] shrink-0"></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <img id="avatarImgB" src="/demo-assets/avatar_leo.png" alt="Leo" class="avatar-img w-11 h-11 rounded-xl border-[1.5px] border-[#17140d] object-cover shrink-0 bg-[#f5efe2]" />
+            <input id="nameB" value="Leo" aria-label="Partner B name" class="w-full bg-[#f5efe2] border-[1.5px] border-[#17140d] rounded-lg px-2.5 py-1 text-sm font-bold" />
+            <span id="remB" class="shrink-0 text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#ffc531] border-[1.5px] border-[#17140d]">90s</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-[#f5efe2] border-[1.5px] border-[#17140d] overflow-hidden shrink-0">
+            <div id="progB" class="h-full bg-[#12b3a4]" style="width:100%"></div>
+          </div>
+          <button id="recB" type="button" class="memphis-btn-sm shrink-0 w-full py-2.5 px-3 rounded-[12px] font-display font-extrabold text-sm text-white bg-[#12b3a4] cursor-pointer">
+            🎙️ Tap to Speak
+          </button>
+          <div id="eqB" class="hidden shrink-0 h-6 rounded-lg bg-[#17140d] px-2.5 flex items-center justify-center gap-1">
+            <span class="eq-bar w-1 rounded-full bg-[#12b3a4] transition-all duration-75" style="height:25%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#ffc531] transition-all duration-75" style="height:40%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#12b3a4] transition-all duration-75" style="height:55%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#ffc531] transition-all duration-75" style="height:70%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#12b3a4] transition-all duration-75" style="height:55%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#ffc531] transition-all duration-75" style="height:40%"></span>
+            <span class="eq-bar w-1 rounded-full bg-[#12b3a4] transition-all duration-75" style="height:25%"></span>
+            <span class="ml-1.5 text-[10px] font-extrabold text-[#ffc531] uppercase">Mic Live</span>
+          </div>
+          <div class="flex justify-between text-[11px] font-bold text-[#4a4337] shrink-0">
+            <span id="countB">0 turns</span>
+            <button id="toggleTextB" type="button" class="underline hover:text-[#12b3a4] cursor-pointer">⌨️ Type instead</button>
+          </div>
+          <div id="textBoxB" class="hidden shrink-0 space-y-1.5">
+            <textarea id="inputB" rows="2" placeholder="Type Leo's side... (Cmd/Ctrl + Enter)" class="w-full rounded-lg bg-[#f5efe2] border-[1.5px] border-[#17140d] p-2 text-xs"></textarea>
+            <button id="addTextB" type="button" class="memphis-btn-sm px-3 py-1 rounded-lg text-[11px] font-extrabold text-white bg-[#12b3a4] cursor-pointer">Add Turn</button>
+          </div>
+          <div id="turnsListB" class="space-y-2 flex-1 min-h-0 overflow-y-auto pr-0.5"></div>
+        </div>
+      </section>
+
+      <!-- Verdict Section (fills courtroom view cleanly with internal scroll) -->
+      <section id="verdictSection" class="hidden flex-1 min-h-0 overflow-y-auto w-full max-w-5xl mx-auto p-4 sm:p-6 space-y-5"></section>
+    </main>
+
+    <!-- Fairness Audit Modal -->
+    <div id="auditModal" class="hidden fixed inset-0 !mt-0 z-50 flex items-center justify-center bg-[#17140d]/65 p-4">
+      <div id="auditContent" class="memphis-card w-full max-w-lg rounded-[22px] max-h-[85vh] overflow-y-auto p-6 space-y-4"></div>
+    </div>
+
+    <!-- Exhibit Zoom Lightbox -->
+    <div id="exhibitLightbox" class="hidden fixed inset-0 !mt-0 z-50 flex items-center justify-center bg-[#17140d]/75 p-4">
+      <div id="lightboxContent" class="memphis-card w-full max-w-2xl rounded-[22px] p-5 space-y-3"></div>
+    </div>
+
+    <script>
+      let turns = [], evidence = [], demoCases = [], thinkingLog = [];
+      let currentScaleA = 50, sfxEnabled = true, showdownStep = 0, showdownAudio = null;
+      let recordingSpeaker = null, mediaRecorder = null, audioChunks = [], recTimer = null, recStart = 0;
+      let micAudioCtx = null, micRafId = null, editingTurnIdx = null, delibTimers = [];
+
+      const $ = (id) => document.getElementById(id);
+      const getA = () => $("nameA").value.trim() || "Partner A";
+      const getB = () => $("nameB").value.trim() || "Partner B";
+      const unmask = (s) => String(s || "").replace(/\bParty A\b/g, getA()).replace(/\bParty B\b/g, getB());
+      const escapeHtml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+      function playSfx(type) {
+        if (!sfxEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new Ctx(), osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.connect(gain); gain.connect(ctx.destination);
+          const now = ctx.currentTime;
+          osc.type = type === "gavel" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(type === "gavel" ? 190 : 520, now);
+          if (type === "gavel") osc.frequency.exponentialRampToValueAtTime(75, now + 0.14);
+          gain.gain.setValueAtTime(type === "gavel" ? 0.22 : 0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now); osc.stop(now + 0.17);
+        } catch {}
+      }
+
+      function kayaMascotSvg(mood = "idle", lookDir = "center") {
+        const isGavel = mood === "gavel";
+        const isThinking = mood === "thinking";
+        const isListening = mood === "listening";
+        const isPeeking = mood === "peeking";
+        const isSurprised = mood === "surprised";
+
+        const pupilShiftX = lookDir === "left" ? -2.8 : lookDir === "right" ? 2.8 : 0;
+        const glassesY = isPeeking ? 3.5 : isSurprised ? -2 : 0;
+        const headClass = isListening ? "kaya-nod" : isSurprised ? "kaya-pop" : "";
+        const pupilClass = isThinking ? "kaya-scan" : "kaya-eyes-blink";
+
+        // Expressive judge eyebrows per mood
+        let brows = "";
+        if (isThinking) {
+          // One skeptical raised eyebrow, one furrowed
+          brows = `<path d="M39 54 Q47 50 54 55" fill="none" stroke="#17140d" stroke-width="2.6" stroke-linecap="round" />
+                   <path d="M66 52 Q73 46 81 51" fill="none" stroke="#17140d" stroke-width="2.6" stroke-linecap="round" />`;
+        } else if (isSurprised) {
+          // Both eyebrows shot high up
+          brows = `<path d="M39 49 Q47 44 54 49" fill="none" stroke="#17140d" stroke-width="2.6" stroke-linecap="round" />
+                   <path d="M66 49 Q73 44 81 49" fill="none" stroke="#17140d" stroke-width="2.6" stroke-linecap="round" />`;
+        } else if (isPeeking) {
+          // Scrutinizing flat brows
+          brows = `<line x1="39" y1="55" x2="54" y2="56" stroke="#17140d" stroke-width="2.6" stroke-linecap="round" />
+                   <line x1="66" y1="56" x2="81" y2="55" stroke="#17140d" stroke-width="2.6" stroke-linecap="round" />`;
+        } else if (isGavel) {
+          // Determined authoritative judge brows
+          brows = `<path d="M39 52 L54 55" stroke="#17140d" stroke-width="2.8" stroke-linecap="round" />
+                   <path d="M81 52 L66 55" stroke="#17140d" stroke-width="2.8" stroke-linecap="round" />`;
+        } else {
+          // Warm neutral brows
+          brows = `<path d="M40 53 Q47 50 53 53" fill="none" stroke="#17140d" stroke-width="2.2" stroke-linecap="round" />
+                   <path d="M67 53 Q73 50 80 53" fill="none" stroke="#17140d" stroke-width="2.2" stroke-linecap="round" />`;
+        }
+
+        // Expressive judge mouth per mood
+        let mouth = `<path d="M54 76 Q60 82 66 76" fill="none" stroke="#17140d" stroke-width="2.8" stroke-linecap="round" />`;
+        if (isSurprised) {
+          mouth = `<ellipse cx="60" cy="78" rx="4" ry="4.8" fill="#17140d" />`;
+        } else if (isThinking) {
+          mouth = `<path d="M54 78 Q60 76 66 79" fill="none" stroke="#17140d" stroke-width="2.8" stroke-linecap="round" />`;
+        } else if (isPeeking) {
+          mouth = `<line x1="55" y1="78" x2="65" y2="78" stroke="#17140d" stroke-width="2.8" stroke-linecap="round" />`;
+        } else if (isGavel) {
+          mouth = `<path d="M52 75 Q60 84 68 75 Z" fill="#17140d" />`;
+        }
+
+        const extraCue = isSurprised
+          ? `<text x="16" y="34" fill="#ff5b57" font-weight="900" font-size="20">!</text>`
+          : isThinking
+          ? `<circle cx="19" cy="36" r="3" fill="#6b5be6" stroke="#17140d" stroke-width="1.5" /><circle cx="13" cy="27" r="4.5" fill="#ffc531" stroke="#17140d" stroke-width="1.5" />`
+          : isGavel
+          ? `<g class="kaya-spark"><line x1="104" y1="44" x2="108" y2="38" stroke="#ff5b57" stroke-width="3" stroke-linecap="round" /><line x1="112" y1="52" x2="117" y2="50" stroke="#ffc531" stroke-width="3" stroke-linecap="round" /></g>`
+          : "";
+
+        return `<svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+          <circle cx="60" cy="62" r="48" fill="#ffc531" stroke="#17140d" stroke-width="2.5" />
+          ${extraCue}
+          <g class="${headClass}">
+            <circle cx="38" cy="29" r="9.5" fill="#ffffff" stroke="#17140d" stroke-width="2.2" />
+            <circle cx="52" cy="23" r="11" fill="#ffffff" stroke="#17140d" stroke-width="2.2" />
+            <circle cx="68" cy="23" r="11" fill="#ffffff" stroke="#17140d" stroke-width="2.2" />
+            <circle cx="82" cy="29" r="9.5" fill="#ffffff" stroke="#17140d" stroke-width="2.2" />
+            <rect x="26" y="32" width="68" height="65" rx="16" fill="#ff5b57" stroke="#17140d" stroke-width="2.5" />
+            <rect x="33" y="39" width="54" height="51" rx="11" fill="#f5efe2" stroke="#17140d" stroke-width="2" />
+            <path d="M33 52 C43 46, 52 56, 61 50 C71 44, 79 54, 87 49 L87 44 C87 41, 84 39, 80 39 L40 39 C36 39, 33 41, 33 45 Z" fill="#12b3a4" stroke="#17140d" stroke-width="1.8" />
+            <rect x="52" y="41" width="16" height="9" rx="2.5" fill="#ffc531" stroke="#17140d" stroke-width="1.8" />
+            ${brows}
+            <g transform="translate(0, ${glassesY})">
+              <circle cx="47" cy="65" r="8.5" fill="#ffffff" stroke="#17140d" stroke-width="2.4" />
+              <circle cx="73" cy="65" r="8.5" fill="#ffffff" stroke="#17140d" stroke-width="2.4" />
+              <line x1="55.5" y1="65" x2="64.5" y2="65" stroke="#17140d" stroke-width="2.4" />
+            </g>
+            <g class="${pupilClass}">
+              <circle cx="${47 + pupilShiftX}" cy="65" r="${isSurprised ? 3.5 : 2.8}" fill="#17140d" />
+              <circle cx="${73 + pupilShiftX}" cy="65" r="${isSurprised ? 3.5 : 2.8}" fill="#17140d" />
+              <circle cx="${48 + pupilShiftX}" cy="63.8" r="1" fill="#ffffff" />
+              <circle cx="${74 + pupilShiftX}" cy="63.8" r="1" fill="#ffffff" />
+            </g>
+            <circle cx="38" cy="75" r="3.5" fill="#ff5b57" opacity="0.8" />
+            <circle cx="82" cy="75" r="3.5" fill="#ff5b57" opacity="0.8" />
+            ${mouth}
+          </g>
+          <g class="${isGavel || isThinking ? "animate-gavel" : ""}">
+            <line x1="89" y1="86" x2="104" y2="68" stroke="#17140d" stroke-width="4.5" stroke-linecap="round" />
+            <rect x="96" y="57" width="16" height="10" rx="3" transform="rotate(38 104 62)" fill="#6b5be6" stroke="#17140d" stroke-width="2.4" />
+          </g>
+        </svg>`;
+      }
+
+      const MOOD_LABELS = { idle: "Ready", listening: "Listening", peeking: "Checking Evidence", surprised: "Plot Twist!", thinking: "Weighing", gavel: "Ruling!" };
+      function setMascotMood(m, lookDir = "center") { $("mascotSlot").innerHTML = kayaMascotSvg(m, lookDir); $("moodLabelPill").textContent = MOOD_LABELS[m] || "Ready"; }
+
+      // Mechanical Rolling Counter helper (2-digit odometer 00-99)
+      function initRollCounter(el, initialVal = 50) {
+        if (!el) return;
+        const digits = "0123456789".split("").map((d) => `<span>${d}</span>`).join("");
+        el.innerHTML = `<span class="roll-fade-top"></span>
+          <span class="roll-digit-col"><span class="roll-digit-strip" data-place="10">${digits}</span></span>
+          <span class="roll-digit-col"><span class="roll-digit-strip" data-place="1">${digits}</span></span>
+          <span class="roll-fade-bot"></span>`;
+        setRollCounter(el, initialVal, false);
+      }
+
+      function setRollCounter(el, val, animate = true) {
+        if (!el) return;
+        const clamped = Math.max(0, Math.min(99, Math.round(val)));
+        const tens = Math.floor(clamped / 10);
+        const ones = clamped % 10;
+        const tStrip = el.querySelector('[data-place="10"]');
+        const oStrip = el.querySelector('[data-place="1"]');
+        if (tStrip) {
+          tStrip.style.transitionDuration = animate ? "650ms" : "0ms";
+          tStrip.style.transform = `translateY(-${tens * 1.15}em)`;
+        }
+        if (oStrip) {
+          oStrip.style.transitionDuration = animate ? "750ms" : "0ms";
+          oStrip.style.transform = `translateY(-${ones * 1.15}em)`;
+        }
+      }
+
+      function setScale(aPct, bPct, reactionText, mood = "listening") {
+        const diff = aPct - currentScaleA;
+        currentScaleA = aPct;
+        const tilt = Math.max(-18, Math.min(18, (bPct - aPct) * 0.35));
+        $("scaleBeam").style.transform = `rotate(${tilt}deg)`;
+        $("scalePanL").style.transform = `rotate(${-tilt}deg)`;
+        $("scalePanR").style.transform = `rotate(${-tilt}deg)`;
+        $("panAText").textContent = `${aPct}%`;
+        $("panBText").textContent = `${bPct}%`;
+        $("barNameA").textContent = getA();
+        $("barNameB").textContent = getB();
+        setRollCounter($("rollA"), aPct, true);
+        setRollCounter($("rollB"), bPct, true);
+        $("barA").style.width = `${aPct}%`;
+        $("barB").style.width = `${bPct}%`;
+        if (reactionText) $("kayaReaction").textContent = `\u201C${unmask(reactionText)}\u201D`;
+        setMascotMood(mood);
+        if (diff !== 0) {
+          $("momentumDeltaPill").classList.remove("hidden");
+          $("momentumDeltaPill").textContent = diff > 0 ? `${getA()} +${diff}%` : `${getB()} +${Math.abs(diff)}%`;
+        }
+      }
+
+      function showMicError(msg) {
+        const el = $("micError");
+        el.classList.toggle("hidden", !msg);
+        el.textContent = msg || "";
+      }
+
+      function renderThinkingLog() {
+        $("thinkingLogWrap").classList.toggle("hidden", thinkingLog.length === 0);
+        $("thinkingCount").textContent = `${thinkingLog.length} ${thinkingLog.length === 1 ? "update" : "updates"}`;
+        $("thinkingLogList").innerHTML = thinkingLog.slice().reverse().map((e) => {
+          const diff = e.nextA - e.prevA;
+          const badge = diff === 0
+            ? `<span class="px-2 py-0.5 rounded-full bg-white border border-[#17140d] font-extrabold text-[10px]">Held ${e.nextA}/${100 - e.nextA}</span>`
+            : diff > 0
+            ? `<span class="px-2 py-0.5 rounded-full bg-[#ff5b57] text-white border border-[#17140d] font-extrabold text-[10px]">${escapeHtml(getA())} +${diff}% (${e.nextA}/${100 - e.nextA})</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-[#12b3a4] text-white border border-[#17140d] font-extrabold text-[10px]">${escapeHtml(getB())} +${Math.abs(diff)}% (${e.nextA}/${100 - e.nextA})</span>`;
+          return `<div class="rounded-xl bg-white border-2 border-[#17140d] px-3 py-2 space-y-1">
+            <div class="flex items-center justify-between gap-1.5"><span class="font-extrabold">Round #${e.round}</span>${badge}</div>
+            <p class="text-[#3e382d] font-medium leading-snug">${escapeHtml(unmask(e.reasoning))}</p>
+          </div>`;
+        }).join("");
+      }
+
+      function renderSideTurns(speaker) {
+        const box = speaker === "party_a" ? $("turnsListA") : $("turnsListB");
+        const items = turns.map((t, idx) => ({ t, idx })).filter(({ t }) => t.speaker === speaker);
+        if (items.length === 0) {
+          const who = escapeHtml(speaker === "party_a" ? getA() : getB());
+          box.innerHTML = `<div class="rounded-xl border border-dashed border-[#17140d]/30 bg-[#f5efe2]/60 px-3 py-5 text-center text-xs font-medium text-[#6e6456]">
+            Waiting for ${who} to speak or type...
+          </div>`;
+          return;
+        }
+        box.innerHTML = items.map(({ t, idx }) => {
+          const isEditing = editingTurnIdx === idx;
+          let body = "";
+          if (isEditing) {
+            body = `<div class="flex flex-wrap items-center gap-1.5">
+              <input id="editTurnInput_${idx}" type="text" value="${escapeHtml(t.text || "")}" onkeydown="if(event.key==='Enter'){saveEditTurn(${idx});}else if(event.key==='Escape'){cancelEditTurn();}" class="flex-1 min-w-[140px] rounded-lg bg-white border-2 border-[#17140d] px-2 py-1 text-xs" />
+              <button type="button" onclick="saveEditTurn(${idx})" class="px-2.5 py-1 rounded-lg bg-[#12b3a4] text-white border-2 border-[#17140d] text-[11px] font-extrabold cursor-pointer">Save</button>
+              <button type="button" onclick="cancelEditTurn()" class="px-2 py-1 rounded-lg bg-white border-2 border-[#17140d] text-[11px] font-bold cursor-pointer">Cancel</button>
+            </div>`;
+          } else if (t.transcribing) {
+            body = `<span class="font-bold text-[#6b5be6]">⏳ Transcribing (${Math.round(t.duration_seconds || 0)}s)...</span>`;
+          } else if (t.is_silent) {
+            body = `<span class="font-bold text-[#ff5b57]">🔇 [No speech detected]</span>`;
+          } else {
+            body = `<p class="font-medium leading-relaxed break-words">${escapeHtml(t.text || `Voice clip (${Math.round(t.duration_seconds || 0)}s)`)}</p>`;
+          }
+          const audioHtml = t.audio_url ? `<audio controls src="${escapeHtml(t.audio_url)}" class="mt-1.5 h-7 w-full max-w-[230px]"></audio>` : "";
+          return `<div class="rounded-xl bg-[#f5efe2] border-2 border-[#17140d] p-2.5 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex-1 min-w-0">
+                <span class="text-[10px] font-extrabold uppercase text-[#6b5be6]">Turn #${idx + 1}</span>
+                <div class="mt-0.5">${body}</div>
+                ${audioHtml}
+              </div>
+              <div class="shrink-0 flex items-center gap-1">
+                ${!t.transcribing && !isEditing ? `<button type="button" onclick="startEditTurn(${idx})" class="w-6 h-6 rounded-full bg-white border-2 border-[#17140d] text-[10px] cursor-pointer">✏️</button>` : ""}
+                <button type="button" onclick="removeTurn(${idx})" class="w-6 h-6 rounded-full bg-white border-2 border-[#17140d] hover:bg-[#ff5b57] hover:text-white text-xs font-extrabold cursor-pointer">✕</button>
+              </div>
+            </div>
+          </div>`;
+        }).join("");
+      }
+
+      function renderTurns() {
+        const aTurns = turns.filter((t) => t.speaker === "party_a");
+        const bTurns = turns.filter((t) => t.speaker === "party_b");
+        const remA = Math.max(0, Math.round(90 - aTurns.reduce((s, t) => s + (t.duration_seconds || 0), 0)));
+        const remB = Math.max(0, Math.round(90 - bTurns.reduce((s, t) => s + (t.duration_seconds || 0), 0)));
+        $("remA").textContent = `${remA}s`; $("remB").textContent = `${remB}s`;
+        $("progA").style.width = `${(remA / 90) * 100}%`; $("progB").style.width = `${(remB / 90) * 100}%`;
+        $("countA").textContent = `${aTurns.length} ${aTurns.length === 1 ? "turn" : "turns"}`;
+        $("countB").textContent = `${bTurns.length} ${bTurns.length === 1 ? "turn" : "turns"}`;
+        renderSideTurns("party_a"); renderSideTurns("party_b");
+        $("clearCaseBtn").classList.toggle("hidden", turns.length === 0 && evidence.length === 0);
+        const canJudge = aTurns.length > 0 && bTurns.length > 0;
+        $("btnVerdict").disabled = !canJudge;
+        $("btnVerdict").textContent = canJudge ? "🔨 Bang the Gavel - Get Fair Verdict" : "🔨 Both partners need at least 1 turn first";
+        $("btnClarify").disabled = !canJudge;
+      }
+
+      window.startEditTurn = (idx) => { editingTurnIdx = idx; renderTurns(); const i = $(`editTurnInput_${idx}`); if (i) { i.focus(); i.select(); } };
+      window.cancelEditTurn = () => { editingTurnIdx = null; renderTurns(); };
+      window.saveEditTurn = (idx) => { const i = $(`editTurnInput_${idx}`); if (i && turns[idx] && i.value.trim()) { turns[idx].text = i.value.trim(); turns[idx].is_silent = false; } editingTurnIdx = null; renderTurns(); pulseLive(); };
+      window.removeTurn = (idx) => { turns.splice(idx, 1); renderTurns(); pulseLive(); };
+
+      function renderEvidence() {
+        $("evCount").textContent = String(evidence.length);
+        $("addExhibitLabel").classList.toggle("hidden", evidence.length >= 3);
+        const grid = $("evGrid");
+        grid.classList.toggle("hidden", evidence.length === 0);
+        grid.innerHTML = evidence.map((item, idx) => {
+          const opts = [
+            { id: "party_a", label: `${getA()}'s phone`, cls: "bg-[#ff5b57] text-white" },
+            { id: "party_b", label: `${getB()}'s phone`, cls: "bg-[#12b3a4] text-white" },
+            { id: "neutral", label: "Neutral", cls: "bg-[#6b5be6] text-white" },
+          ];
+          return `<div class="relative rounded-2xl border-[2.5px] border-[#17140d] bg-[#f5efe2] p-2.5 space-y-2 shadow-[4px_4px_0_#17140d]">
+            <button type="button" onclick="removeEvidence(${idx})" class="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-full bg-[#17140d] text-white text-xs font-extrabold cursor-pointer">✕</button>
+            <button type="button" onclick="openExhibitLightbox(${idx})" class="block w-full relative rounded-xl overflow-hidden border-2 border-[#17140d] bg-white cursor-zoom-in">
+              <img src="${escapeHtml(item.preview_url)}" alt="Exhibit ${idx + 1}" class="w-full h-24 object-cover" />
+              <span class="absolute bottom-1 right-1 text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#17140d]/85 text-white">🔍 Zoom</span>
+            </button>
+            <div class="flex flex-wrap gap-1">
+              ${opts.map((o) => `<button type="button" onclick="setEvOwner(${idx}, '${o.id}')" class="text-[11px] font-bold px-2 py-0.5 rounded-lg border-2 border-[#17140d] cursor-pointer ${item.owner === o.id ? o.cls : "bg-white text-[#17140d]"}">${escapeHtml(o.label)}</button>`).join("")}
+            </div>
+          </div>`;
+        }).join("");
+      }
+
+      window.setEvOwner = (idx, owner) => { if (evidence[idx]) { evidence[idx].owner = owner; renderEvidence(); pulseLive(); } };
+      window.removeEvidence = (idx) => { evidence.splice(idx, 1); renderEvidence(); pulseLive(); };
+      window.openExhibitLightbox = (idx) => {
+        const item = evidence[idx]; if (!item) return;
+        $("lightboxContent").innerHTML = `
+          <div class="flex items-center justify-between"><span class="font-display font-extrabold">Exhibit #${idx + 1}</span><button id="closeLbBtn" class="memphis-btn-sm px-3 py-1 rounded-xl bg-[#f5efe2] text-xs font-extrabold cursor-pointer">✕ Close</button></div>
+          <img src="${escapeHtml(item.preview_url)}" class="w-full max-h-[65vh] object-contain rounded-xl border-2 border-[#17140d]" />
+          ${item.caption ? `<p class="text-xs font-bold text-[#3e382d]">${escapeHtml(item.caption)}</p>` : ""}
+        `;
+        $("exhibitLightbox").classList.remove("hidden");
+        $("closeLbBtn").onclick = () => $("exhibitLightbox").classList.add("hidden");
+      };
+
+      const getCompactTurns = () => turns.map((t) => ({
+        speaker: t.speaker,
+        text: t.text && t.text.trim() ? t.text.trim() : null,
+        audio_base64: t.text && t.text.trim() ? null : t.audio_base64 || null,
+        audio_mime_type: t.audio_mime_type || "audio/webm",
+        duration_seconds: t.duration_seconds || 0,
+      }));
+
+      async function pulseLive() {
+        if (turns.length === 0 && evidence.length === 0) {
+          thinkingLog = []; renderThinkingLog();
+          setScale(50, 50, "Tap your button to share your side. Judge Kaya listens to both of you fairly!", "idle");
+          $("momentumDeltaPill").classList.add("hidden");
+          return;
+        }
+        const prevA = currentScaleA;
+        $("scaleStatusPill").textContent = "⏳ Weighing...";
+        setMascotMood("thinking");
+        try {
+          const res = await fetch("/api/pulse", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ turns: getCompactTurns(), evidence: evidence.map(({ image_base64, mime_type, owner, caption }) => ({ image_base64, mime_type, owner, caption })) }),
+          });
+          if (res.ok) {
+            const d = await res.json();
+            $("scaleStatusPill").textContent = "Live Balance Scale";
+            setScale(d.party_a_pct, d.party_b_pct, d.reaction, d.mood || "listening");
+            thinkingLog.push({ round: turns.length + evidence.length, prevA, nextA: d.party_a_pct, reasoning: d.reasoning || d.reaction });
+            renderThinkingLog();
+            return;
+          }
+          if (res.status === 503) $("offlineBadge").classList.remove("hidden");
+          else showMicError(`Live pulse error (${res.status}): ${(await res.json().catch(() => ({}))).detail || "Check logs"}`);
+        } catch (err) {
+          showMicError(`Server error: ${err?.message || "network error"}`);
+        }
+        const hostile = /\b(don'?t like you|dun like you|hate you|shut up|stupid|idiot|annoying)\b/i;
+        const evalS = (spk) => {
+          let pts = 0, bad = false;
+          for (const t of turns.filter((x) => x.speaker === spk)) {
+            if (!t.text) continue;
+            if (hostile.test(t.text)) { pts -= 12; bad = true; }
+            else if (t.text.trim().split(/\s+/).length >= 4) pts += 5;
+          }
+          return { pts, bad };
+        };
+        const aE = evalS("party_a"), bE = evalS("party_b");
+        const aEv = evidence.filter((e) => e.owner === "party_a").length, bEv = evidence.filter((e) => e.owner === "party_b").length;
+        const aPct = Math.max(25, Math.min(75, 50 + (aE.pts - bE.pts) + (aEv - bEv) * 9));
+        const msg = aE.bad || bE.bad ? "No points for pure shade! Share the actual facts." : evidence.length > 0 ? "Receipts on the table! Tap Bang the Gavel for the dual-pass rubric." : "Both sides heard! Tap Bang the Gavel when ready.";
+        $("scaleStatusPill").textContent = "Live Balance Scale";
+        setScale(aPct, 100 - aPct, msg, evidence.length > 0 ? "surprised" : "listening");
+        thinkingLog.push({ round: turns.length + evidence.length, prevA, nextA: aPct, reasoning: msg });
+        renderThinkingLog();
+      }
+
+      // Mic + Equalizer + Live Transcription
+      const blobToBase64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(blob); });
+      function stopMicMeter() {
+        if (micRafId) { cancelAnimationFrame(micRafId); micRafId = null; }
+        if (micAudioCtx) { micAudioCtx.close().catch(() => {}); micAudioCtx = null; }
+        $("eqA").classList.add("hidden"); $("eqB").classList.add("hidden");
+      }
+      function startMicMeter(stream, spk) {
+        stopMicMeter();
+        const el = spk === "party_a" ? $("eqA") : $("eqB");
+        el.classList.remove("hidden");
+        const bars = Array.from(el.querySelectorAll(".eq-bar"));
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          micAudioCtx = new Ctx();
+          const analyser = micAudioCtx.createAnalyser(); analyser.fftSize = 64;
+          micAudioCtx.createMediaStreamSource(stream).connect(analyser);
+          const data = new Uint8Array(analyser.frequencyBinCount);
+          const w = [0.6, 0.85, 1.0, 1.15, 1.0, 0.85, 0.6];
+          const tick = () => {
+            analyser.getByteFrequencyData(data);
+            const norm = Math.min(1, (data.reduce((s, v) => s + v, 0) / (data.length || 1)) / 85);
+            bars.forEach((b, i) => { b.style.height = `${Math.max(18, Math.min(95, Math.round((norm * 90 + 16) * w[i])))}%`; });
+            micRafId = requestAnimationFrame(tick);
+          };
+          tick();
+        } catch {}
+      }
+      function stopRecording() { stopMicMeter(); if (recTimer) { clearInterval(recTimer); recTimer = null; } if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop(); }
+      function setAvatarTalking(speaker) {
+        const aOn = speaker === "party_a";
+        const bOn = speaker === "party_b";
+        $("cardA").classList.toggle("speaking-a", aOn);
+        $("cardB").classList.toggle("speaking-b", bOn);
+        $("avatarImgA").classList.toggle("avatar-talking-a", aOn);
+        $("avatarImgB").classList.toggle("avatar-talking-b", bOn);
+      }
+
+      function updateRecUI(elapsed = 0) {
+        const aR = recordingSpeaker === "party_a", bR = recordingSpeaker === "party_b";
+        $("recA").textContent = aR ? `⏹️ Stop (${elapsed}s)` : "🎙️ Tap to Speak";
+        $("recB").textContent = bR ? `⏹️ Stop (${elapsed}s)` : "🎙️ Tap to Speak";
+        setAvatarTalking(recordingSpeaker);
+      }
+      async function toggleRecording(speaker) {
+        playSfx("click");
+        if (recordingSpeaker === speaker) { stopRecording(); return; }
+        if (recordingSpeaker) stopRecording();
+        showMicError("");
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "";
+          mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+          audioChunks = []; recStart = Date.now(); recordingSpeaker = speaker; updateRecUI(0); setMascotMood("listening", speaker === "party_a" ? "left" : "right");
+          mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = async () => {
+            stopMicMeter(); stream.getTracks().forEach((tr) => tr.stop());
+            const duration = Math.max(1, Math.round((Date.now() - recStart) / 1000));
+            const cleanMime = (mediaRecorder.mimeType || "audio/webm").split(";")[0];
+            const blob = new Blob(audioChunks, { type: cleanMime });
+            recordingSpeaker = null; updateRecUI(0);
+            if (blob.size > 0) {
+              const b64 = await blobToBase64(blob);
+              const turnObj = { speaker, audio_base64: b64, audio_mime_type: cleanMime, audio_url: URL.createObjectURL(blob), duration_seconds: duration, transcribing: true, is_silent: false, text: "" };
+              turns.push(turnObj); renderTurns();
+              try {
+                const tr = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ audio_base64: b64, audio_mime_type: cleanMime }) });
+                if (tr.ok) {
+                  const td = await tr.json();
+                  turnObj.transcribing = false; turnObj.is_silent = Boolean(td.is_silent || !td.transcript); turnObj.text = td.transcript || "";
+                  if (turnObj.is_silent) showMicError("No speech detected on that clip - play it back to check your mic.");
+                } else {
+                  turnObj.transcribing = false;
+                  if (tr.status === 503) $("offlineBadge").classList.remove("hidden");
+                  else showMicError(`Transcription failed (${tr.status}): ${(await tr.json().catch(() => ({}))).detail || "Check logs"}`);
+                }
+              } catch (err) { turnObj.transcribing = false; showMicError(`Transcription error: ${err?.message || "network"}`); }
+              renderTurns(); pulseLive();
+            }
+          };
+          mediaRecorder.start(); startMicMeter(stream, speaker);
+          recTimer = setInterval(() => { const s = Math.floor((Date.now() - recStart) / 1000); updateRecUI(s); if (s >= 90) stopRecording(); }, 250);
+        } catch { showMicError("Microphone unavailable. Use 'Type instead'!"); recordingSpeaker = null; updateRecUI(0); }
+      }
+
+      // Step-by-Step Avatar Showdown (Real Gemini 3.8 TTS WAVs)
+      const SHOWDOWN_SCRIPT = [
+        { step: 1, speaker: "party_a", audioUrl: "/demo-assets/demo_step1_maya.wav", duration: 9, text: "Okay Judge Kaya, hear me out! We waited forty-five minutes in the rain outside the ramen shop because Leo forgot to book our table! I literally texted him on Wednesday night to lock it in!", nextLabel: "▶ Step 2: Leo Fires Back" },
+        { step: 2, speaker: "party_b", audioUrl: "/demo-assets/demo_step2_leo.wav", duration: 8, text: "Whoa, hold on! You asked if we wanted ramen on Friday, and I said sounds good! Nobody actually said I was the one making the reservation, and you were the one who picked the restaurant!", nextLabel: "▶ Step 3: Drop Receipt!" },
+        { step: 3, speaker: "party_a", audioUrl: "/demo-assets/demo_step3_maya.wav", duration: 8, text: "Oh really? Exhibit A, Your Honor! Look at our WhatsApp chat from Wednesday at 8:14 PM. You literally wrote, I'll book 7:30 PM lah, don't worry!", dropReceipt: true, nextLabel: "🔨 Step 4: Bang Gavel" },
+      ];
+
+      function clearCase() {
+        if (showdownAudio) { showdownAudio.pause(); showdownAudio = null; }
+        turns = []; evidence = []; thinkingLog = []; editingTurnIdx = null;
+        $("clarifyCard").classList.add("hidden"); $("verdictSection").classList.add("hidden"); $("deliberationSection").classList.add("hidden"); $("debateSection").classList.remove("hidden");
+        renderTurns(); renderEvidence(); renderThinkingLog();
+        setScale(50, 50, "Tap your button to share your side. Judge Kaya listens to both of you fairly!", "idle");
+        $("momentumDeltaPill").classList.add("hidden");
+      }
+
+      function enterCourtroom(withShowdown = false) {
+        playSfx("gavel");
+        const overlay = $("courtIntroOverlay");
+        $("introMascotSlot").innerHTML = kayaMascotSvg("gavel");
+        overlay.classList.remove("hidden", "anim-fade-out");
+        setTimeout(() => {
+          $("landingView").classList.add("hidden");
+          $("courtroom").classList.remove("hidden");
+          window.scrollTo(0, 0);
+          if (withShowdown) {
+            clearCase();
+            $("nameA").value = "Maya";
+            $("nameB").value = "Leo";
+            showdownStep = 0;
+            $("showdownStage").classList.remove("hidden");
+            $("sdNextBtn").textContent = "▶ Step 1: Maya Speaks";
+            renderTurns();
+          }
+          overlay.classList.add("anim-fade-out");
+          setTimeout(() => {
+            overlay.classList.add("hidden");
+            overlay.classList.remove("anim-fade-out");
+          }, 360);
+        }, 900);
+      }
+
+      function exitCourtroom() {
+        if (showdownAudio) { showdownAudio.pause(); showdownAudio = null; }
+        stopShowdownEq();
+        $("courtroom").classList.add("hidden");
+        $("landingView").classList.remove("hidden");
+        window.scrollTo(0, 0);
+      }
+
+      function openShowdown() {
+        if ($("courtroom").classList.contains("hidden")) {
+          enterCourtroom(true);
+          return;
+        }
+        clearCase();
+        $("nameA").value = "Maya"; $("nameB").value = "Leo"; showdownStep = 0;
+        $("showdownStage").classList.remove("hidden");
+        $("sdNextBtn").textContent = "▶ Step 1: Maya Speaks";
+        renderTurns();
+      }
+
+      let showdownEqTimer = null;
+
+      function stopShowdownEq() {
+        if (showdownEqTimer) { clearInterval(showdownEqTimer); showdownEqTimer = null; }
+        $("eqA").classList.add("hidden");
+        $("eqB").classList.add("hidden");
+        setAvatarTalking(null);
+      }
+
+      function startShowdownEq(speaker) {
+        stopShowdownEq();
+        setAvatarTalking(speaker);
+        const eqEl = speaker === "party_a" ? $("eqA") : $("eqB");
+        eqEl.classList.remove("hidden");
+        const bars = Array.from(eqEl.querySelectorAll(".eq-bar"));
+        showdownEqTimer = setInterval(() => {
+          bars.forEach((b) => {
+            b.style.height = `${22 + Math.floor(Math.random() * 72)}%`;
+          });
+        }, 110);
+      }
+
+      async function playShowdownStep(stepNum) {
+        if (showdownAudio) { showdownAudio.pause(); showdownAudio = null; }
+        stopShowdownEq();
+        if (stepNum === 4) { $("btnVerdict").click(); return; }
+        const cfg = SHOWDOWN_SCRIPT.find((s) => s.step === stepNum); if (!cfg) return;
+        showdownStep = stepNum;
+        const isA = cfg.speaker === "party_a";
+        const speakerName = isA ? "Maya" : "Leo";
+
+        // 1. Avatar grows & animates while speaking; Judge Kaya looks at the speaker & listens!
+        startShowdownEq(cfg.speaker);
+        setMascotMood("listening", isA ? "left" : "right");
+        $("scaleStatusPill").textContent = `🎙️ ${speakerName} is speaking...`;
+        $("kayaReaction").textContent = `\u201CListening closely to ${speakerName}...\u201D`;
+        $("sdNextBtn").disabled = true;
+        $("sdNextBtn").textContent = `🎙️ ${speakerName} is speaking...`;
+
+        // Wait until the audio clip actually finishes playing
+        await new Promise((resolve) => {
+          try {
+            showdownAudio = new Audio(cfg.audioUrl);
+            showdownAudio.onended = () => resolve();
+            showdownAudio.onerror = () => resolve();
+            showdownAudio.play().catch(() => resolve());
+          } catch {
+            resolve();
+          }
+        });
+
+        // 2. Character finished speaking -> stop talking animation, commit transcript + evidence, THEN judge!
+        stopShowdownEq();
+        turns.push({ speaker: cfg.speaker, text: cfg.text, audio_url: cfg.audioUrl, duration_seconds: cfg.duration });
+        if (cfg.dropReceipt && evidence.length === 0) {
+          const dinnerDemo = demoCases.find((c) => c.id === "dinner-booking");
+          if (dinnerDemo && dinnerDemo.evidence && dinnerDemo.evidence[0]) {
+            const ev = dinnerDemo.evidence[0];
+            evidence.push({ preview_url: `data:${ev.mime_type || "image/png"};base64,${ev.image_base64}`, image_base64: ev.image_base64, mime_type: ev.mime_type || "image/png", owner: "party_a", caption: "WhatsApp Wed 8:14 PM: Leo wrote \"I'll book 7:30pm lah, don't worry\"" });
+            renderEvidence();
+          }
+        }
+        renderTurns();
+        await pulseLive();
+        $("sdNextBtn").disabled = false;
+        $("sdNextBtn").textContent = cfg.nextLabel;
+      }
+
+      function renderVerdict(v, openAuditNow = false) {
+        playSfx("gavel");
+        $("deliberationSection").classList.add("hidden"); $("debateSection").classList.add("hidden"); $("verdictSection").classList.remove("hidden");
+        const scoreRows = v.scorecard.map((r) => `<div class="space-y-1">
+          <div class="flex justify-between text-xs font-bold">
+            <span>${escapeHtml(r.label)} <span class="text-[#6b5be6]">(${Math.round(r.weight * 100)}%)</span></span>
+            <span><span class="text-[#ff5b57] font-extrabold">${r.party_a_score.toFixed(1)}</span> vs <span class="text-[#12b3a4] font-extrabold">${r.party_b_score.toFixed(1)}</span></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="h-3.5 rounded-full bg-[#f5efe2] border-2 border-[#17140d] overflow-hidden flex justify-end"><div class="h-full bg-[#ff5b57]" style="width:${r.party_a_score * 10}%"></div></div>
+            <div class="h-3.5 rounded-full bg-[#f5efe2] border-2 border-[#17140d] overflow-hidden"><div class="h-full bg-[#12b3a4]" style="width:${r.party_b_score * 10}%"></div></div>
+          </div>
+        </div>`).join("");
+
+        $("verdictSection").innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="openAuditBtn" type="button" class="memphis-btn-sm px-4 py-2 rounded-[14px] bg-[#6b5be6] text-white text-xs font-extrabold cursor-pointer">
+              🛡️ Verified Fair: +/- ${v.fairness_audit.order_bias_delta}% Order Bias (Inspect X-Ray)
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="copySummaryBtn" type="button" class="memphis-btn-sm px-4 py-2 rounded-[14px] bg-[#ffc531] text-[#17140d] text-xs font-extrabold cursor-pointer">📋 Copy Summary</button>
+              <button id="resetBtn" type="button" class="memphis-btn-sm px-4 py-2 rounded-[14px] bg-white text-[#17140d] text-xs font-extrabold cursor-pointer">↺ New Case</button>
+            </div>
+          </div>
+          <div class="memphis-card rounded-[24px] !bg-[#f5efe2] p-5 sm:p-6 space-y-5">
+            <div class="memphis-card-sm rounded-[20px] p-5 text-center space-y-2">
+              <span class="inline-block text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-[#ffc531] border-[1.5px] border-[#17140d]">Official Objective Split</span>
+              <div class="font-display text-4xl sm:text-5xl font-extrabold flex items-center justify-center flex-wrap gap-2">
+                <span class="text-[#ff5b57] inline-flex items-center gap-1">${escapeHtml(getA())} <span id="verdictRollA" class="roll-counter"></span>%</span>
+                <span class="mx-1 text-[#17140d]">-</span>
+                <span class="text-[#12b3a4] inline-flex items-center gap-1"><span id="verdictRollB" class="roll-counter"></span>% ${escapeHtml(getB())}</span>
+              </div>
+              <p class="text-sm font-bold">&ldquo;${escapeHtml(unmask(v.headline))}&rdquo;</p>
+            </div>
+            <div class="memphis-card-sm rounded-[20px] p-5 space-y-3">
+              <div class="flex justify-between items-center"><h3 class="font-display text-base font-extrabold">Objective 4-Axis Scorecard</h3><span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#ffc531] border-2 border-[#17140d] capitalize">${escapeHtml(v.dispute_type)} dispute</span></div>
+              <div class="flex justify-between text-xs font-extrabold pt-2 border-t-2 border-[#17140d]"><span><span class="inline-block w-2.5 h-2.5 rounded-full bg-[#ff5b57] border-2 border-[#17140d] mr-1"></span>${escapeHtml(getA())} (left)</span><span>${escapeHtml(getB())} (right)<span class="inline-block w-2.5 h-2.5 rounded-full bg-[#12b3a4] border-2 border-[#17140d] ml-1"></span></span></div>
+              ${scoreRows}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="memphis-card-sm rounded-[20px] p-4 space-y-2"><span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-[#ff5b57] text-white border-2 border-[#17140d]">${escapeHtml(getA())}&apos;s Side Heard</span><p class="text-xs sm:text-sm font-medium">${escapeHtml(unmask(v.party_a_restatement))}</p><ul class="space-y-1 text-xs font-medium">${v.party_a_valid_points.map((p) => `<li>✓ ${escapeHtml(unmask(p))}</li>`).join("")}</ul></div>
+              <div class="memphis-card-sm rounded-[20px] p-4 space-y-2"><span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-[#12b3a4] text-white border-2 border-[#17140d]">${escapeHtml(getB())}&apos;s Side Heard</span><p class="text-xs sm:text-sm font-medium">${escapeHtml(unmask(v.party_b_restatement))}</p><ul class="space-y-1 text-xs font-medium">${v.party_b_valid_points.map((p) => `<li>✓ ${escapeHtml(unmask(p))}</li>`).join("")}</ul></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="memphis-card-sm rounded-[20px] p-4 space-y-2"><span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#12b3a4] text-white border-2 border-[#17140d]">🤝 Fair Compromise</span><p class="text-xs sm:text-sm font-medium">${escapeHtml(unmask(v.compromise))}</p></div>
+              <div class="memphis-card-sm rounded-[20px] p-4 space-y-2"><span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#6b5be6] text-white border-2 border-[#17140d]">🌱 Grow Together Tip</span><p class="text-xs sm:text-sm font-medium">${escapeHtml(unmask(v.growth_tip))}</p></div>
+              <div class="memphis-card-sm rounded-[20px] p-4 space-y-2"><span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#ffc531] text-[#17140d] border-2 border-[#17140d]">✨ Small Activity</span><p class="text-xs sm:text-sm font-medium">${escapeHtml(unmask(v.shared_activity))}</p></div>
+            </div>
+            <div class="pt-3 border-t-[3px] border-[#17140d] flex justify-between items-center text-xs font-bold"><span class="italic">&ldquo;${escapeHtml(unmask(v.kaya_signoff))}&rdquo;</span><span class="font-display font-extrabold px-3 py-1 rounded-full bg-[#17140d] text-[#ffc531]">Judge Kaya x Gemini 4</span></div>
+          </div>
+        `;
+
+        // Animate official split odometer rolling from 50-50 to the final verdict split
+        initRollCounter($("verdictRollA"), 50);
+        initRollCounter($("verdictRollB"), 50);
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            setRollCounter($("verdictRollA"), v.party_a_pct, true);
+            setRollCounter($("verdictRollB"), v.party_b_pct, true);
+          }, 80);
+        });
+
+        const openAudit = () => {
+          const a = v.fairness_audit;
+          const passes = [a.pass_1, a.pass_2, ...(a.tie_breaker ? [a.tie_breaker] : [])];
+          $("auditContent").innerHTML = `
+            <div class="flex justify-between items-center"><h3 class="font-display text-lg font-extrabold">🛡️ Fairness &amp; Debiasing X-Ray</h3><button id="closeAuditBtn" class="memphis-btn-sm px-3 py-1 rounded-xl bg-[#f5efe2] text-xs font-extrabold cursor-pointer">✕ Close</button></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-[#12b3a4] text-white border-[3px] border-[#17140d] shadow-[4px_4px_0_#17140d] p-3.5"><p class="text-[11px] font-extrabold uppercase">Order-Bias Delta</p><p class="font-display text-2xl font-extrabold">+/- ${a.order_bias_delta}%</p><p class="text-xs font-bold">${escapeHtml(a.consistency_label)}</p></div>
+              <div class="rounded-2xl bg-[#ffc531] text-[#17140d] border-[3px] border-[#17140d] shadow-[4px_4px_0_#17140d] p-3.5"><p class="text-[11px] font-extrabold uppercase">Rubric Mode</p><p class="font-display text-2xl font-extrabold capitalize">${escapeHtml(a.dispute_type)}</p><p class="text-xs font-bold">Adaptive weights</p></div>
+            </div>
+            <div class="rounded-2xl bg-[#f5efe2] border-2 border-[#17140d] p-3 text-xs"><strong>Names Hidden:</strong> ${escapeHtml(a.anonymization_notes)}</div>
+            <div class="space-y-2 text-xs">${passes.map((p, i) => `<div class="rounded-2xl bg-white border-2 border-[#17140d] shadow-[4px_4px_0_#17140d] p-3"><div class="flex justify-between font-extrabold"><span>Pass ${i + 1}: ${escapeHtml(p.order)}</span><span class="px-2 py-0.5 rounded-full bg-[#ffc531] border-2 border-[#17140d]">${p.party_a_pct}% - ${p.party_b_pct}%</span></div><p class="mt-1 font-medium">${escapeHtml(p.rationale)}</p></div>`).join("")}</div>
+          `;
+          $("auditModal").classList.remove("hidden");
+          $("closeAuditBtn").onclick = () => $("auditModal").classList.add("hidden");
+        };
+        $("openAuditBtn").onclick = openAudit;
+        $("resetBtn").onclick = clearCase;
+        $("copySummaryBtn").onclick = async () => {
+          const txt = `Judge Kaya: ${getA()} ${v.party_a_pct}% - ${v.party_b_pct}% ${getB()}\n"${unmask(v.headline)}"\nCompromise: ${unmask(v.compromise)}`;
+          try { await navigator.clipboard.writeText(txt); $("copySummaryBtn").textContent = "✓ Copied!"; } catch {}
+        };
+        if (openAuditNow) openAudit();
+      }
+
+      // Bindings
+      $("sfxToggleBtn").onclick = () => { sfxEnabled = !sfxEnabled; $("sfxToggleBtn").textContent = sfxEnabled ? "🔊" : "🔇"; };
+      $("heroStartBtn").onclick = () => enterCourtroom(false);
+      $("navStartBtn").onclick = () => enterCourtroom(false);
+      $("navCourtBtn").onclick = () => enterCourtroom(false);
+      $("backToHomeBtn").onclick = exitCourtroom;
+      $("heroShowdownBtn").onclick = openShowdown; $("navShowdownBtn").onclick = openShowdown; $("btnLaunchShowdown").onclick = openShowdown;
+      $("closeShowdownBtn").onclick = () => { if (showdownAudio) { showdownAudio.pause(); showdownAudio = null; } $("showdownStage").classList.add("hidden"); };
+      $("sdStep1").onclick = () => playShowdownStep(1); $("sdStep2").onclick = () => playShowdownStep(2); $("sdStep3").onclick = () => playShowdownStep(3); $("sdStep4").onclick = () => playShowdownStep(4);
+      $("sdNextBtn").onclick = () => playShowdownStep(Math.min(4, showdownStep + 1));
+
+      $("recA").onclick = () => toggleRecording("party_a"); $("recB").onclick = () => toggleRecording("party_b");
+      $("toggleTextA").onclick = () => { $("textBoxA").classList.toggle("hidden"); $("inputA").focus(); };
+      $("toggleTextB").onclick = () => { $("textBoxB").classList.toggle("hidden"); $("inputB").focus(); };
+      const addText = (spk, inp, box) => { const v = $(inp).value.trim(); if (!v) return; turns.push({ speaker: spk, text: v, duration_seconds: 10 }); $(inp).value = ""; $(box).classList.add("hidden"); renderTurns(); pulseLive(); };
+      $("addTextA").onclick = () => addText("party_a", "inputA", "textBoxA"); $("addTextB").onclick = () => addText("party_b", "inputB", "textBoxB");
+      $("inputA").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") addText("party_a", "inputA", "textBoxA"); });
+      $("inputB").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") addText("party_b", "inputB", "textBoxB"); });
+      $("nameA").oninput = () => { $("barNameA").textContent = getA(); renderEvidence(); };
+      $("nameB").oninput = () => { $("barNameB").textContent = getB(); renderEvidence(); };
+      $("clearCaseBtn").onclick = clearCase;
+
+      $("evInput").onchange = async (e) => {
+        for (const f of Array.from(e.target.files || []).slice(0, 3 - evidence.length)) {
+          if (!f.type.startsWith("image/")) continue;
+          const url = await new Promise((res) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "")); r.readAsDataURL(f); });
+          evidence.push({ preview_url: url, image_base64: url.split(",")[1] || url, mime_type: f.type || "image/png", owner: "neutral" });
+        }
+        e.target.value = ""; renderEvidence(); pulseLive();
+      };
+
+      $("closeClarifyBtn").onclick = () => $("clarifyCard").classList.add("hidden");
+      $("clarifyReplyA").onclick = () => { $("textBoxA").classList.remove("hidden"); $("inputA").focus(); };
+      $("clarifyReplyB").onclick = () => { $("textBoxB").classList.remove("hidden"); $("inputB").focus(); };
+      $("btnClarify").onclick = async () => {
+        const b = $("btnClarify"); b.disabled = true; b.textContent = "⏳ Thinking...";
+        try {
+          const res = await fetch("/api/clarify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ turns: getCompactTurns(), evidence: evidence.map(({ image_base64, mime_type, owner, caption }) => ({ image_base64, mime_type, owner, caption })) }) });
+          const d = res.ok ? await res.json() : { question: "Did either of you agree on a plan beforehand?", why_it_matters: "Clarifies Prior Commitment." };
+          $("clarifyQuestionText").textContent = unmask(d.question); $("clarifyWhyText").textContent = unmask(d.why_it_matters || "");
+          $("clarifyReplyA").textContent = `Reply as ${getA()}`; $("clarifyReplyB").textContent = `Reply as ${getB()}`;
+          $("clarifyCard").classList.remove("hidden");
+        } finally { b.disabled = false; b.textContent = "❓ Ask Kaya 1 Clarifying Question (Optional)"; }
+      };
+
+      $("btnVerdict").onclick = async () => {
+        $("btnVerdict").disabled = true; $("clarifyCard").classList.add("hidden");
+        $("debateSection").classList.add("hidden"); $("deliberationSection").classList.remove("hidden");
+        $("delibMascotSlot").innerHTML = `<div class="w-24 h-24">${kayaMascotSvg("gavel")}</div>`;
+        delibTimers.forEach(clearTimeout);
+        delibTimers = [
+          setTimeout(() => { $("delibStep2").classList.remove("opacity-55"); $("delibStep2").classList.add("bg-[#ffc531]"); }, 500),
+          setTimeout(() => { $("delibStep3").classList.remove("opacity-55"); $("delibStep3").classList.add("bg-[#ffc531]"); }, 1100),
+        ];
+        const payload = { turns: getCompactTurns(), evidence: evidence.map(({ image_base64, mime_type, owner, caption }) => ({ image_base64, mime_type, owner, caption })) };
+        try {
+          let res = await fetch("/api/verdict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+          if (res.status === 503) { $("offlineBadge").classList.remove("hidden"); res = await fetch("/api/mock-verdict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); }
+          if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || "Verdict failed");
+          renderVerdict(await res.json());
+        } catch (err) { $("deliberationSection").classList.add("hidden"); $("debateSection").classList.remove("hidden"); showMicError(err.message); renderTurns(); }
+      };
+
+      $("btnDivergenceDemo").onclick = async () => { const r = await fetch("/api/mock-verdict?scenario=divergence-demo"); if (r.ok) renderVerdict(await r.json(), true); };
+
+      async function loadDemos() {
+        try {
+          demoCases = ((await (await fetch("/api/demo-cases")).json()).cases) || [];
+          $("demoCardsGrid").innerHTML = demoCases.map((dc) => `<button type="button" onclick="loadDemoById('${dc.id}')" class="memphis-btn-sm text-left p-2.5 rounded-xl bg-[#f5efe2] text-xs font-extrabold cursor-pointer">
+            <div>${escapeHtml(dc.title)}</div><div class="text-[10px] font-medium text-[#4a4337]">${escapeHtml(dc.partner_a_name)} vs ${escapeHtml(dc.partner_b_name)}</div>
+          </button>`).join("");
+        } catch {}
+      }
+      window.loadDemoById = (id) => {
+        const dc = demoCases.find((c) => c.id === id); if (!dc) return;
+        clearCase(); $("nameA").value = dc.partner_a_name; $("nameB").value = dc.partner_b_name;
+        turns = dc.turns.map((t) => ({ ...t }));
+        evidence = (dc.evidence || []).map((ev) => ({ preview_url: `data:${ev.mime_type || "image/png"};base64,${ev.image_base64}`, image_base64: ev.image_base64, mime_type: ev.mime_type || "image/png", owner: ev.owner || "neutral", caption: ev.caption || "" }));
+        renderTurns(); renderEvidence(); pulseLive();
+      };
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("auditModal").classList.add("hidden"); $("exhibitLightbox").classList.add("hidden"); } });
+
+      initRollCounter($("rollA"), 50); initRollCounter($("rollB"), 50);
+      setMascotMood("idle"); renderTurns(); loadDemos();
+    </script>
+  </body>
+</html>

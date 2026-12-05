@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --memphis-cream: #f5efe2;
+  --memphis-ink: #17140d;
+  --memphis-coral: #ff5b57;
+  --memphis-teal: #12b3a4;
+  --memphis-mustard: #ffc531;
+  --memphis-violet: #6b5be6;
+  --memphis-sky: #3aa0ff;
+}
+
+body {
+  background-color: var(--memphis-cream);
+  color: var(--memphis-ink);
+  font-family: var(--font-body), "DM Sans", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+/* Hard offset shadow system (no blur, no gradients) */
+.memphis-card {
+  background: #ffffff;
+  border: 3px solid #17140d;
+  box-shadow: 8px 8px 0 #17140d;
+}
+
+.memphis-card-sm {
+  background: #ffffff;
+  border: 3px solid #17140d;
+  box-shadow: 5px 5px 0 #17140d;
+}
+
+.memphis-btn {
+  border: 3px solid #17140d;
+  box-shadow: 8px 8px 0 #17140d;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.memphis-btn:hover:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 #17140d;
+}
+.memphis-btn:active:not(:disabled) {
+  transform: translate(5px, 5px);
+  box-shadow: 1px 1px 0 #17140d;
+}
+
+.memphis-btn-sm {
+  border: 3px solid #17140d;
+  box-shadow: 5px 5px 0 #17140d;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.memphis-btn-sm:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #17140d;
+}
+.memphis-btn-sm:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #17140d;
+}
+
+/* Marker-highlight headline words */
+.marker-word {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.marker-word::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  bottom: 4px;
+  height: 26px;
+  z-index: -1;
+  transform: rotate(-1.5deg);
+  border-radius: 4px;
+}
+.marker-mustard::after {
+  background-color: #ffc531;
+}
+.marker-teal::after {
+  background-color: #12b3a4;
+}
+
+/* Pure CSS Keyframe Animations for Memphis Confetti (NO JS) */
+@keyframes memphisDrift {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(9deg); }
+}
+@keyframes memphisSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes memphisBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes memphisSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg); }
+}
+@keyframes gavelTap {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-28deg); }
+  65% { transform: rotate(10deg); }
+}
+
+.anim-drift { animation: memphisDrift 6.5s ease-in-out infinite; }
+.anim-spin { animation: memphisSpin 26s linear infinite; }
+.anim-bob { animation: memphisBob 5.2s ease-in-out infinite; }
+.anim-sway { transform-origin: top center; animation: memphisSway 5.8s ease-in-out infinite; }
+.animate-gavel { transform-origin: 82% 72%; animation: gavelTap 0.85s ease-in-out infinite; }
